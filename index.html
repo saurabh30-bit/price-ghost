@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Ghost | Fake Sale Detector</title>
+    <meta name="description" content="Detect fake discounts and price manipulation on e-commerce platforms. Track real price history.">
+    <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0f">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-effects"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div><div class="glow-orb orb-3"></div></div>
+    <main class="container">
+        <header class="app-header">
+            <div class="logo"><i class="fa-solid fa-ghost"></i><h1>Price Ghost</h1></div>
+            <p class="subtitle">E-Commerce Fake Sale Detector</p>
+        </header>
+        <div class="glass-panel main-panel">
+            <div id="input-section" class="section active">
+                <div class="input-area">
+                    <i class="fa-solid fa-tags input-icon"></i>
+                    <h3>Paste a product URL or enter prices</h3>
+                    <p>We'll analyze if the "sale" price is genuine or inflated</p>
+                    <div class="price-inputs">
+                        <div class="input-group"><label>Product Name</label><input type="text" id="product-name" placeholder="e.g. Samsung Galaxy S24"></div>
+                        <div class="input-group"><label>Original MRP (₹)</label><input type="number" id="original-price" placeholder="e.g. 79999"></div>
+                        <div class="input-group"><label>Sale Price (₹)</label><input type="number" id="sale-price" placeholder="e.g. 54999"></div>
+                        <div class="input-group"><label>Platform</label>
+                            <select id="platform"><option value="amazon">Amazon</option><option value="flipkart">Flipkart</option><option value="myntra">Myntra</option><option value="other">Other</option></select>
+                        </div>
+                    </div>
+                    <button class="primary-btn" id="analyze-btn">Analyze Deal</button>
+                </div>
+            </div>
+            <div id="processing-section" class="section">
+                <div class="scanner-container">
+                    <div class="price-anim"><i class="fa-solid fa-magnifying-glass-chart"></i><div class="scan-pulse"></div></div>
+                    <div class="processing-status"><div class="spinner"></div><h3 id="status-text">Fetching price intelligence...</h3></div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                </div>
+            </div>
+            <div id="results-section" class="section">
+                <div class="results-header"><h2>Deal Analysis</h2><button class="icon-btn" id="reset-btn"><i class="fa-solid fa-rotate-right"></i></button></div>
+                <div class="deal-verdict" id="deal-verdict">
+                    <div class="verdict-icon" id="verdict-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <h3 id="verdict-title">Genuine Deal</h3>
+                    <p id="verdict-desc">This sale price appears legitimate.</p>
+                </div>
+                <div class="price-comparison">
+                    <div class="price-box"><span class="price-label">Listed MRP</span><span class="price-value" id="display-mrp">₹0</span></div>
+                    <div class="price-box highlight"><span class="price-label">Sale Price</span><span class="price-value" id="display-sale">₹0</span></div>
+                    <div class="price-box"><span class="price-label">Fair Value (Est.)</span><span class="price-value" id="display-fair">₹0</span></div>
+                </div>
+                <div class="details-panel">
+                    <h3>Intelligence Report</h3>
+                    <ul class="detail-list" id="report-list"></ul>
+                </div>
+            </div>
+        </div>
+        <section class="info-section glass-panel">
+            <div class="info-grid">
+                <div class="info-card"><i class="fa-solid fa-chart-line info-icon"></i><h3>Price History Analysis</h3><p>We compare the claimed MRP against historical price trends to detect artificially inflated "original" prices before sales events.</p></div>
+                <div class="info-card"><i class="fa-solid fa-percent info-icon"></i><h3>Discount Validation</h3><p>Our algorithms check if the advertised discount percentage is mathematically accurate and compare it to typical discounts in the category.</p></div>
+                <div class="info-card"><i class="fa-solid fa-shield-check info-icon"></i><h3>Consumer Protection</h3><p>Built to combat dark patterns in Indian e-commerce. Helping consumers make informed purchasing decisions during flash sales and festivals.</p></div>
+            </div>
+        </section>
+        <footer class="app-footer"><p>&copy; 2026 Price Ghost. Consumer Intelligence.</p><p class="author-credit">Created with <i class="fa-solid fa-heart" style="color:var(--accent-1);font-size:0.8em"></i> by <strong>Saurbh Shinde</strong></p></footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
